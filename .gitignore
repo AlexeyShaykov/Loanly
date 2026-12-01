@@ -13,3 +13,4 @@ test-results
 .DS_Store
 .nuxt-e2e
 .HOW-IT-WORKS.md
+.vercel

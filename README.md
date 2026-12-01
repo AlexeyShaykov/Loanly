@@ -91,3 +91,22 @@ pnpm stack:up            # postgres + миграции + auth + web
 > ⚠️ Контейнер `migrate` выполняет и `db:seed`: создаются демо-аккаунты с известным паролем. Для боевого деплоя уберите seed из `CMD` стадии `tools` в `Dockerfile`.
 
 Контейнер `migrate` применяет миграции перед стартом `auth` и `web`. За обратным прокси с TLS выставьте `COOKIE_SECURE=true`.
+
+## Демо: Vercel + Render + Neon
+
+Схема: Nuxt на Vercel, сервис авторизации на Render, PostgreSQL на Neon. Браузер общается только с Vercel; запросы `/api/auth/*` Nuxt проксирует на Render, поэтому cookie остаются на домене демо.
+
+1. **База (Neon).** Создайте проект на neon.tech и скопируйте две строки подключения: прямую (для миграций) и pooled с `-pooler` в хосте (для приложения).
+2. **Миграции и seed** с вашей машины, прямой строкой:
+   ```bash
+   DATABASE_URL='postgres://...neon.tech/...?sslmode=require' pnpm db:migrate
+   DATABASE_URL='postgres://...neon.tech/...?sslmode=require' pnpm db:seed
+   ```
+3. **Auth (Render).** New → Blueprint, выберите репозиторий (подхватится `render.yaml`). Задайте `DATABASE_URL` (pooled) и `JWT_ACCESS_SECRET` (длинная случайная строка, например `openssl rand -hex 32`). Запомните публичный URL сервиса.
+4. **Web (Vercel).** Import Project, Root Directory `apps/web`, включите «Include source files outside of the Root Directory». Переменные окружения:
+   - `NUXT_DATABASE_URL`: pooled-строка Neon;
+   - `NUXT_JWT_ACCESS_SECRET`: **то же значение**, что в Render;
+   - `NUXT_AUTH_URL`: URL сервиса на Render.
+5. Откройте выданную ссылку Vercel и войдите: `client1@loanly.test` / `Password123!`.
+
+Особенности бесплатных тарифов: Render усыпляет сервис без трафика, первый вход после паузы может занять до минуты (помогает пинг `/health` раз в 10 минут, например через UptimeRobot). Демо-аккаунты публичны, не используйте для них настоящие пароли.

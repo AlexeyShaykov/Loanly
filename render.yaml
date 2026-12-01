@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: loanly-auth
+    runtime: node
+    plan: free
+    buildCommand: npm install -g pnpm@12.21.0 && pnpm install --frozen-lockfile && pnpm --filter @loanly/shared build && pnpm --filter @loanly/auth build
+    startCommand: pnpm --filter @loanly/auth start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: 2
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        generateValue: true

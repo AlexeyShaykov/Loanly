@@ -22,6 +22,7 @@ export default defineNuxtConfig({
     authUrl: process.env.AUTH_URL ?? 'http://localhost:4000',
     public: { staticRoutes },
   },
+  nitro: { prerender: { crawlLinks: false, routes: ['/'] } },
   routeRules: {
     '/': { prerender: true }, // SSG
     '/rates': { swr: 300 }, // на сервере, затем лежит в кеше и обновляется в фоне

@@ -10,6 +10,6 @@ export type Db = NodePgDatabase<typeof schema>
 let instance: Db | undefined
 
 export function useDb(): Db {
-  instance ??= drizzle(new Pool({ connectionString: useRuntimeConfig().databaseUrl }), { schema })
+  instance ??= drizzle(new Pool({ connectionString: useRuntimeConfig().databaseUrl, max: 3 }), { schema })
   return instance
 }

@@ -10,7 +10,8 @@ function required(name: string): string {
 
 @Injectable()
 export class AppConfig {
-  readonly port = Number(process.env.AUTH_PORT ?? 4000)
+  readonly port = Number(process.env.AUTH_PORT ?? process.env.PORT ?? 4000)
+  readonly trustProxyHops = Number(process.env.TRUST_PROXY_HOPS ?? 1)
   readonly databaseUrl =
     process.env.DATABASE_URL ?? 'postgres://loanly:loanly@localhost:5433/loanly'
   readonly jwtAccessSecret = required('JWT_ACCESS_SECRET')
