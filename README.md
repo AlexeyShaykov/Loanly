@@ -4,6 +4,27 @@
 Цель — показать современный стек Vue: Vue 3 (Composition API), Nuxt 4 с SSR/SSG/SWR, Pinia, серверные роуты Nitro,
 отдельный сервис авторизации на NestJS, PostgreSQL + Drizzle, монорепозиторий, тесты и CI.
 
+**Демо:** https://loanly-beryl.vercel.app/
+
+Демо-аккаунты (пароль у всех `Password123!`): `client1@loanly.test`, `client2@loanly.test`, `manager@loanly.test`. Сервис авторизации на бесплатном Render засыпает без трафика, поэтому первый вход после паузы может занять до минуты.
+
+## Скриншоты
+
+<table>
+  <tr>
+    <td width="50%"><img src="screens/1.png" alt="Лендинг" /><br /><sub>Лендинг (SSG)</sub></td>
+    <td width="50%"><img src="screens/2.png" alt="Калькулятор кредита" /><br /><sub>Калькулятор: ползунки, тип платежа, итоги, диаграмма</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screens/3.png" alt="График платежей и отправка заявки" /><br /><sub>График платежей и отправка заявки</sub></td>
+    <td width="50%"><img src="screens/5.png" alt="Список заявок" /><br /><sub>Мои заявки с фильтром по статусу</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screens/4.png" alt="Карточка заявки" /><br /><sub>Карточка заявки и история статусов</sub></td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
 ## Стек
 
 | Слой              | Технологии                                                                                               |
