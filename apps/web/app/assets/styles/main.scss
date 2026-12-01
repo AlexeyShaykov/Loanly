@@ -1,0 +1,90 @@
+:root {
+  --color-bg: #f6f7fb;
+  --color-surface: #fff;
+  --color-text: #1b1f2a;
+  --color-muted: #5d6578;
+  --color-border: #dfe3ee;
+  --color-primary: #3157d5;
+  --color-primary-hover: #2646b3;
+  --color-danger: #c62f3d;
+  --color-success: #1d8a4f;
+  --color-warning: #b7791f;
+  --color-principal: #3157d5;
+  --color-interest: #f2a33a;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius: 0.75rem;
+  --font-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --shadow: 0 1px 3px rgb(20 30 60 / 8%), 0 4px 14px rgb(20 30 60 / 6%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-4);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.page {
+  padding-block: var(--space-6);
+}
+
+.card {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  @media (width >= 768px) {
+    padding: var(--space-6);
+  }
+}
+
+.state-message {
+  padding: var(--space-6);
+  color: var(--color-muted);
+  text-align: center;
+
+  &--error {
+    color: var(--color-danger);
+  }
+}

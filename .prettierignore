@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+.nuxt
+.output
+dist
+CLAUDE.md
+.nuxt-e2e
+.output

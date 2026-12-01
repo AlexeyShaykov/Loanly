@@ -1,0 +1,40 @@
+{
+  "name": "@loanly/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 3000",
+    "build": "nuxt build",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "preview": "node --env-file-if-exists=../../.env .output/server/index.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@nuxt/test-utils": "^4.4.0",
+    "@playwright/test": "^1.65.1",
+    "@types/pg": "^8.23.1",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "sass": "^1.108.2",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "dependencies": {
+    "@loanly/shared": "workspace:*",
+    "@pinia/nuxt": "^1.0.3",
+    "@vueuse/core": "^15.1.0",
+    "@vueuse/nuxt": "^15.1.0",
+    "chart.js": "^4.6.2",
+    "drizzle-orm": "^0.45.4",
+    "jose": "^6.2.18",
+    "nuxt": "^4.7.0",
+    "pg": "^8.23.1",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.46",
+    "vue-chartjs": "^5.3.7",
+    "vue-router": "^5.5.3",
+    "zod": "^4.6.7"
+  }
+}

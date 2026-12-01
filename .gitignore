@@ -1,0 +1,15 @@
+node_modules
+dist
+.nuxt
+.output
+.data
+coverage
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.nuxt-e2e
+.HOW-IT-WORKS.md
